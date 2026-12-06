@@ -38,6 +38,14 @@ def main() -> int:
 
     target = os.path.join(out_dir, "entry.txt")
     data = LINE.encode("utf-8")
+    # The gate counts characters, not bytes: check both. The line is one
+    # sentence, so it must also contain no newline.
+    if not 1 <= len(LINE) <= 140:
+        print(f"line is {len(LINE)} characters, must be 1-140", file=sys.stderr)
+        return 1
+    if "\n" in LINE or "\r" in LINE:
+        print("line must be a single line", file=sys.stderr)
+        return 1
     if not 1 <= len(data) <= 140:
         print(f"line is {len(data)} bytes, must be 1-140", file=sys.stderr)
         return 1
